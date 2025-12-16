@@ -1,7 +1,9 @@
-import os
 import argparse
+import os
+
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 
 def main():
@@ -20,18 +22,19 @@ def main():
     )
     args = parser.parse_args()
 
+    messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
+
     # get a response
     client = genai.Client(api_key=api_key)
-    contents = args.user_prompt
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=contents,
+        contents=messages,
     )
 
     # display information
     if response.usage_metadata is None:
         raise RuntimeError("Failed api request")
-    print(f"User prompt: {contents}")
+    print(f"User prompt: {messages}")
     print(
         f"Prompt tokens: {response.usage_metadata.prompt_token_count}\nResponse tokens: {response.usage_metadata.candidates_token_count}"
     )
