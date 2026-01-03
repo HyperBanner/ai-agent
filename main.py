@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from config import SYSTEM_PROMPT
-from functions.call_function import available_functions
+from call_function import available_functions
 
 
 def main():
