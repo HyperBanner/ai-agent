@@ -27,7 +27,7 @@ def main():
     args = parser.parse_args()
     messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
 
-    # get a response
+    # response feedback loop
     client = genai.Client(api_key=api_key)
     response = None
     for _ in range(20):
