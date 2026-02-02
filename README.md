@@ -4,10 +4,13 @@
 
 This was another project for boot.dev.
 
-This is a very basic AI agent using Gemini flash 2.5.
+This is a very basic AI agent using Gemini 2.5 flash.
 Took me a while to complete, mostly because I was wrapped up with other stuff, but I'm glad I made the time in the end.
 
 ## Usage
+
+IF for some reason you want to use this toy version of an actual production ready agent, go ahead, but BE WARNED!
+**This is not a secure tool by any means, so use at your own risk!!!!!**
 
 After cloning the repo, you will need to have a file called ".env" at the root of the project, that has a single line
 storing a global variable called "GEMINI_API_KEY", storing your actual API key as a string in order to use this agent.
